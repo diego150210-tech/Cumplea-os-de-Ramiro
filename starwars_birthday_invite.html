@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación Cumpleaños Star Wars</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: black;
+      color: yellow;
+      font-family: 'Arial Black', sans-serif;
+      perspective: 400px;
+    }
+    .stars {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+      z-index: 0;
+    }
+    .intro {
+      position: absolute;
+      top: 20%;
+      width: 100%;
+      text-align: center;
+      font-size: 1.5em;
+      color: #00baff;
+      z-index: 1;
+      opacity: 0;
+      animation: fadein 5s ease-in 2s forwards;
+    }
+    .logo {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      max-width: 600px;
+      z-index: 2;
+      opacity: 0;
+      animation: logozoom 10s ease-out 7s forwards;
+    }
+    .crawl {
+      position: relative;
+      top: 100vh;
+      transform-origin: 50% 100%;
+      animation: crawl 60s linear 18s forwards;
+      z-index: 3;
+    }
+    .crawl .title {
+      text-align: center;
+      margin-bottom: 2em;
+    }
+    @keyframes fadein {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    @keyframes logozoom {
+      0%   { opacity: 1; transform: translateX(-50%) scale(1); }
+      100% { opacity: 0; transform: translateX(-50%) scale(0.1); }
+    }
+    @keyframes crawl {
+      0%   { top: 100vh; transform: rotateX(20deg)  translateZ(0); }
+      100% { top: -600%; transform: rotateX(25deg) translateZ(-1500px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="intro">Hace mucho tiempo, en una galaxia muy, muy lejana...</div>
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Star_Wars_Logo.svg" alt="Star Wars Logo" class="logo">
+
+  <div class="crawl">
+    <div class="title">
+      <p>EPISODIO V</p>
+      <h1>EL CUMPLEAÑOS DE RAMIRO</h1>
+    </div>
+    <p>La galaxia se prepara para un evento épico. Las fuerzas rebeldes y los jedis de todas partes se unen en una celebración única...</p>
+    <p>El joven padawan <strong>Ramiro</strong> cumple 5 años y ha convocado a todos sus amigos a una fiesta inolvidable.</p>
+    <p>La misión es clara: reunirse el <strong>13 de setiembre</strong> en <strong>Supernova de Plaza Santa Catalina</strong> (Av. Carlos Villarán 500, La Victoria), desde las <strong>16:00 hasta las 18:00 horas</strong>.</p>
+    <p>Prepárense para juegos, aventuras y la Fuerza de la amistad. ¡Que la Fuerza te acompañe en esta misión secreta!</p>
+  </div>
+
+  <!-- Música principal de Star Wars -->
+  <audio id="theme" preload="auto">
+    <source src="https://ia803100.us.archive.org/5/items/StarWarsOriginalTheme/Star%20Wars%20Original%20Theme.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Narración personalizada (añade tu archivo de voz aquí) -->
+  <!-- Ejemplo: <source src="narracion.mp3" type="audio/mpeg"> -->
+  <audio id="voiceover" preload="auto"></audio>
+
+  <script>
+    // Reproducir música cuando aparece el logo
+    setTimeout(() => {
+      document.getElementById('theme').play();
+    }, 7000);
+
+    // Reproducir voz en off junto con el crawl (si se agrega archivo)
+    setTimeout(() => {
+      document.getElementById('voiceover').play();
+    }, 18000);
+  </script>
+</body>
+</html>
